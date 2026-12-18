@@ -8,11 +8,13 @@ blur_intensity = 0.909999979659915
 tint_intensity = 0.9999999776482582
 
 [bar.default]
-background_opacity = 0.7499999832361937
+background_opacity = 0.0
 capsule = true
-capsule_opacity = 0.4999999888241291
+capsule_opacity = 0.80
+capsule_radius = 8
 capsule_thickness = 0.8399999849498272
 center = [ "weather", "clock", "ram" ]
+compositor_blur = false
 end = [ "active_window", "group:g6", "tray", "clipboard", "group:g3", "group:g4", "control-center" ]
 margin_ends = 20
 start = [ "launcher", "workspaces", "group:g1", "group:g2" ]
@@ -28,7 +30,7 @@ start = [ "launcher", "workspaces", "group:g1", "group:g2" ]
     fill = "surface_container"
     id = "g1"
     members = [ "network_rx", "network_tx" ]
-    opacity = 0.5
+    opacity = 0.80
     padding = 6.0
 
     [[bar.default.capsule_group]]
@@ -39,7 +41,7 @@ start = [ "launcher", "workspaces", "group:g1", "group:g2" ]
     fill = "surface_container"
     id = "g2"
     members = [ "temp", "cpu" ]
-    opacity = 0.5
+    opacity = 0.8
     padding = 6.0
 
     [[bar.default.capsule_group]]
@@ -50,7 +52,7 @@ start = [ "launcher", "workspaces", "group:g1", "group:g2" ]
     fill = "surface_container"
     id = "g3"
     members = [ "volume", "brightness" ]
-    opacity = 0.5
+    opacity = 0.8
     padding = 6.0
 
     [[bar.default.capsule_group]]
@@ -61,7 +63,7 @@ start = [ "launcher", "workspaces", "group:g1", "group:g2" ]
     fill = "surface_container"
     id = "g4"
     members = [ "battery", "notifications" ]
-    opacity = 0.5
+    opacity = 0.8
     padding = 6.0
 
     [[bar.default.capsule_group]]
@@ -72,7 +74,7 @@ start = [ "launcher", "workspaces", "group:g1", "group:g2" ]
     fill = "surface_container"
     id = "g6"
     members = [ "media", "osk" ]
-    opacity = 0.5
+    opacity = 0.8
     padding = 6.0
 
 [calendar]
@@ -145,7 +147,7 @@ widget_order = [ "desktop-widget-0000000000000001", "desktop-widget-000000000000
         background = false
 
 [dock]
-background_opacity = 0.4999999888241291
+background_opacity = 0.80
 cross_axis_padding = 0
 enabled = true
 icon_size = 39
@@ -285,9 +287,6 @@ widget_order = [
 follow_focused_output = true
 layer = "overlay"
 position = "bottom_right"
-
-[osd]
-enabled = false
 
 [plugins]
 enabled = [ "thaer99ob/default-apps" ]
