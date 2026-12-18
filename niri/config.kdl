@@ -1,0 +1,54 @@
+include "./cfg/animation.kdl"
+workspace "work 5"
+workspace "work 6"
+workspace "work 7"
+workspace "work 4"
+workspace "work 3"
+workspace "work2"
+workspace "work1"
+output "eDP-1" {
+    mode "1920x1080@60.020"
+
+    scale 1.0
+
+    transform "normal"
+    position x=0 y=0
+}
+include "./cfg/autostart.kdl"
+include "./cfg/keybinds.kdl"
+include "./cfg/input.kdl"
+include "./cfg/display.kdl"
+include "./cfg/layout.kdl"
+include "./cfg/rules.kdl"
+include "./cfg/misc.kdl"
+
+environment {
+    QT_QPA_PLATFORM "wayland"
+    QT_QPA_PLATFORMTHEME "qt6ct"
+    QT_WAYLAND_DISABLE_WINDOWDECORATION "1"
+}
+blur {
+    passes 3
+
+    // making background shapes softer but potentially causing blocky edges if set too high.
+    offset 3.0
+}
+// Set rounded corners for all windows globally
+window-rule {
+    geometry-corner-radius 15
+    clip-to-geometry true
+    open-maximized true
+//    open-maximized true
+}
+
+window-rule {
+        match app-id=r"^[Tt]or [Bb]rowser$"
+        open-floating true
+        open-maximized false
+}
+
+// Add this to your ~/.config/niri/config.kdl
+include "noctalia.kdl"
+
+
+

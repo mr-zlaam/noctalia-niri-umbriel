@@ -1,0 +1,17 @@
+[shell]
+polkit_agent = true
+
+[widget.osk]
+type = "custom_button"
+glyph = "keyboard"
+label = ""
+tooltip = "On-screen keyboard"
+
+[widget.osk.actions]
+left = "exec ~/.local/bin/wvkbd-toggle"
+right = "exec ~/.local/bin/wvkbd-toggle"
+[idle.behavior.suspend]
+enabled = true
+timeout = 300                  # 5 minutes in seconds
+action = "lock_and_suspend"    # Automatically locks and sleeps the PC
+

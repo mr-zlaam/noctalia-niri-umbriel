@@ -1,0 +1,347 @@
+# Umbriel configuration — translated 1:1 from ~/.config/niri/
+# Generated without modifying ~/.config/niri/ or ~/.config/noctalia/.
+
+# ==============================================================================
+# General
+# ==============================================================================
+[general]
+autostart = ["noctalia"]
+show_cheatsheet = false
+xwayland = false
+
+# ==============================================================================
+# Environment
+# ==============================================================================
+[environment]
+ELECTRON_OZONE_PLATFORM_HINT = "auto"
+QT_QPA_PLATFORM = "wayland"
+QT_QPA_PLATFORMTHEME = "xdgdesktopportal"
+QT_WAYLAND_DISABLE_WINDOWDECORATION = "1"
+GTK_USE_PORTAL = "1"
+
+# ==============================================================================
+# Output & Workspaces
+# ==============================================================================
+[output.eDP-1]
+mode = "1920x1080@60.020"
+scale = 1.0
+transform = "normal"
+position = [0, 0]
+workspaces = ["1", "2", "3", "4", "5", "6", "7"]
+
+# ==============================================================================
+# Appearance & Blur
+# ==============================================================================
+[appearance]
+prefer_no_csd = true
+border_width = 1
+corner_radius = 15
+
+[appearance.blur]
+enabled = true
+passes = 3
+radius = 6
+noise = 0.03
+saturation = 1.0
+
+[appearance.shadow]
+enabled = true
+softness = 30
+
+# ==============================================================================
+# Colors (mirrored from ~/.config/niri/noctalia.kdl)
+# ==============================================================================
+[colors]
+insert_hint = "#c3c6d380"
+
+[colors.border]
+focused = "#c3c6d3ff"
+unfocused = "#131314ff"
+outer = "#131314ff"
+
+[colors.tab_bar]
+active = "#c3c6d3ff"
+active_unfocused = "#2d313bff"
+urgent = "#ffb4abff"
+
+# ==============================================================================
+# Layout
+# ==============================================================================
+[layout]
+mode = "scrolling"
+gap = 6
+extent_presets = [0.33333, 0.5, 0.66667]
+
+[layout.scrolling]
+center_focused = "never"
+default_extent_fraction = 1.0
+
+# ==============================================================================
+# Input & Cursor
+# ==============================================================================
+[input.focus]
+follows_mouse = "sloppy"
+follows_mouse_max_scroll = 33.0
+
+[input.keyboard]
+layout = "us,pk"
+options = "grp:win_space_toggle"
+numlock_toggle = true
+
+[input.touchpad]
+disable_while_typing = true
+tap = true
+natural_scroll = true
+sensitivity = 0.6
+
+[input.touchpad.gestures.four_finger]
+up = "overview_spread"
+down = "overview"
+
+[input.cursor]
+theme = "WhiteSur-cursors"
+size = 24
+hide_timeout_ms = 5000
+follows_focus = true
+
+# ==============================================================================
+# Animations (matched to ~/.config/niri/cfg/animation.kdl with slowdown 1.3)
+# ==============================================================================
+[animation.workspaces]
+enabled = true
+curve = "0.0, 0.0, 1.0, 1.0"
+
+[animation.windows_in]
+enabled = true
+duration_ms = 130
+curve = "0.25, 0.46, 0.45, 0.94"
+
+[animation.windows_out]
+enabled = true
+duration_ms = 260
+curve = "0.215, 0.61, 0.355, 1.0"
+
+[animation.windows_move]
+enabled = true
+
+[animation.windows_resize]
+enabled = true
+
+[animation.overview]
+enabled = true
+
+# ==============================================================================
+# Window Rules
+# ==============================================================================
+# Global styling & blur (all layouts)
+[[window_rule]]
+corner_radius = 15
+opacity = 0.95
+blur = true
+blur_optimized = true
+
+# Maximize by default only in scrolling layout
+[[window_rule]]
+match.layout = "scrolling"
+default_maximize = true
+
+# Dialogs / file choosers: float over parent instead of maximizing
+[[window_rule]]
+match.is_dialog = true
+default_floating = true
+default_maximize = false
+
+# GTK / XDG portal file chooser: float over parent instead of maximizing
+[[window_rule]]
+match.app_id = "xdg-desktop-portal-gtk"
+default_floating = true
+default_maximize = false
+
+# Tor Browser: floating, not maximized
+[[window_rule]]
+match.app_id = "^[Tt]or [Bb]rowser$"
+default_floating = true
+default_maximize = false
+
+# Noctalia control panel
+[[window_rule]]
+match.app_id = "dev.noctalia.Noctalia"
+default_floating = false
+
+# Steam: float secondary windows, keep main Steam window tiled
+[[window_rule]]
+match.app_id = "steam"
+default_floating = true
+
+[[window_rule]]
+match.app_id = "steam"
+match.title = "^[Ss]team$"
+default_floating = false
+
+# Steam notification toasts
+[[window_rule]]
+match.app_id = "steam"
+match.title = "^notificationtoasts_\\d+_desktop$"
+default_floating = true
+default_focused = false
+default_position = { anchor = "bottom_right", x = 10, y = 10 }
+
+# ==============================================================================
+# Layer Rules (Noctalia frosted glass)
+# ==============================================================================
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
+blur = true
+blur_optimized = false
+
+# ==============================================================================
+# Keybinds
+# ==============================================================================
+[keybinds]
+# Layout mode switcher: scrolling -> dwindle -> master -> stacking
+"Super+Y" = { action = "workspace-set-layout toggle scrolling dwindle stacking", repeat = false }
+
+# Focus between windows with Ctrl+H/J/K/L (tiling/all modes)
+"Ctrl+H" = "window-focus-left"
+"Ctrl+J" = "window-focus-down"
+"Ctrl+K" = "window-focus-up"
+"Ctrl+L" = "window-focus-right"
+
+# Hotkey overlay / cheatsheet
+"Mod+Shift+Escape" = { action = "cheatsheet-toggle", repeat = false }
+
+# Applications
+"Mod+Return" = { action = "window-toggle-floating", repeat = false }
+"Mod+T" = { action = "spawn kitty", repeat = false }
+"Mod+B" = { action = "spawn helium-browser", repeat = false }
+"Mod+E" = { action = "spawn nautilus", repeat = false }
+
+# Noctalia shell
+"Mod+F" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+Ctrl+Return" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+Shift+Return" = { action = "spawn noctalia msg panel-toggle wallpaper", repeat = false }
+"Mod+S" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
+"Mod+Shift+S" = { action = "spawn noctalia msg settings-toggle", repeat = false }
+"Mod+Z" = { action = "spawn noctalia msg settings-toggle", repeat = false }
+"Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+"Mod+Escape" = { action = "spawn noctalia msg session lock", repeat = false }
+"Mod+Shift+Q" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+
+# Media controls (allowed while locked)
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86AudioPlay" = { action = "spawn noctalia msg media play", allow_when_locked = true, repeat = false }
+"XF86AudioPause" = { action = "spawn noctalia msg media stop", allow_when_locked = true, repeat = false }
+
+# Brightness controls (allowed while locked)
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+# Close window
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+X" = { action = "window-close", repeat = false }
+
+# Focus
+"Mod+Left" = "window-focus-left"
+"Mod+H" = "window-focus-left"
+"Mod+Right" = "window-focus-right"
+"Mod+L" = "window-focus-right"
+"Mod+Up" = "window-focus-up"
+"Mod+K" = "window-focus-up"
+"Mod+Down" = "window-focus-down"
+"Mod+J" = "window-focus-down"
+"Alt+Tab" = "spawn noctalia msg window-switcher hold workspace"
+"Alt+Shift+Tab" = "spawn noctalia msg window-switcher hold workspace reverse"
+"Super+Tab" = "spawn noctalia msg window-switcher hold all"
+"Super+Shift+Tab" = "spawn noctalia msg window-switcher hold all reverse"
+"Mod+Home" = "column-focus-first"
+"Mod+End" = "column-focus-last"
+"Mod+Shift+V" = { action = "window-focus-switch-floating", repeat = false }
+
+# Move windows & columns
+"Super+Shift+H" = "column-move-left"
+"Super+Shift+L" = "column-move-right"
+"Mod+Ctrl+Left" = "column-move-left"
+"Mod+Ctrl+H" = "column-move-left"
+"Mod+Ctrl+Right" = "column-move-right"
+"Mod+Ctrl+L" = "column-move-right"
+"Mod+Ctrl+Up" = "window-move-up"
+"Mod+Ctrl+K" = "window-move-up"
+"Mod+Ctrl+Down" = "window-move-down"
+"Mod+Ctrl+J" = "window-move-down"
+"Mod+Ctrl+Home" = "column-move-to-first"
+"Mod+Ctrl+End" = "column-move-to-last"
+
+# Monitor focus & move
+"Mod+Shift+Left" = "output-focus-left"
+"Mod+Shift+Right" = "output-focus-right"
+"Mod+Shift+Up" = "output-focus-up"
+"Mod+Shift+Down" = "output-focus-down"
+"Mod+Shift+Ctrl+Left" = "column-move-to-output-left"
+"Mod+Shift+Ctrl+Right" = "column-move-to-output-right"
+"Mod+Shift+Ctrl+Up" = "column-move-to-output-up"
+"Mod+Shift+Ctrl+Down" = "column-move-to-output-down"
+
+# Consume / expel
+"Mod+BracketLeft" = "window-consume-or-expel-left"
+"Mod+BracketRight" = "window-consume-or-expel-right"
+"Mod+Comma" = "window-consume-left"
+"Mod+Period" = "window-consume-or-expel-right"
+
+# Sizing & presets
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Shift+R" = "window-cycle-primary-extent-back"
+"Mod+Ctrl+Shift+R" = "window-cycle-secondary-extent"
+"Mod+Ctrl+R" = "window-set-secondary-extent 1.0"
+"Mod+Ctrl+F" = "window-toggle-maximize"
+"Mod+C" = "column-center"
+"Mod+Ctrl+C" = "column-center"
+"Mod+Minus" = "window-modify-primary-extent -0.1"
+"Mod+Equal" = "window-modify-primary-extent 0.1"
+"Mod+Shift+Minus" = "window-modify-secondary-extent -0.1"
+"Mod+Shift+Equal" = "window-modify-secondary-extent 0.1"
+
+# Modes
+"Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+M" = { action = "window-toggle-maximize", repeat = false }
+"Mod+O" = { action = "overview-toggle", repeat = false }
+
+# Workspace switching
+"Alt+Semicolon" = "workspace-previous"
+"Alt+Apostrophe" = "workspace-next"
+"Mod+Shift+J" = "column-move-to-workspace-next"
+"Mod+Shift+K" = "column-move-to-workspace-previous"
+
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+
+"Mod+Ctrl+1" = "column-move-to-workspace --index 1"
+"Mod+Ctrl+2" = "column-move-to-workspace --index 2"
+"Mod+Ctrl+3" = "column-move-to-workspace --index 3"
+"Mod+Ctrl+4" = "column-move-to-workspace --index 4"
+"Mod+Ctrl+5" = "column-move-to-workspace --index 5"
+"Mod+Ctrl+6" = "column-move-to-workspace --index 6"
+"Mod+Ctrl+7" = "column-move-to-workspace --index 7"
+"Mod+Ctrl+8" = "column-move-to-workspace --index 8"
+"Mod+Ctrl+9" = "column-move-to-workspace --index 9"
+
+# Screenshots
+"Print" = { action = "spawn noctalia msg screenshot-region --annotate", allow_when_locked = true, repeat = false }
+"Alt+Print" = { action = "spawn noctalia msg screenshot-screen", repeat = false }
+"Shift+Print" = { action = "spawn noctalia msg screenshot-window", repeat = false }
+
+# Exit / power
+"Ctrl+Alt+Delete" = { action = "session-quit", repeat = false }
+"Mod+Shift+P" = { action = "dpms-off", repeat = false }
