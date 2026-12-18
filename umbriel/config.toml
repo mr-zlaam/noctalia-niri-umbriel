@@ -140,7 +140,7 @@ enabled = true
 corner_radius = 15
 opacity = 0.95
 blur = true
-blur_optimized = false
+blur_optimized = true
 blur_ignore_alpha = 0.0
 blur_client_requests = false
 
@@ -200,7 +200,7 @@ blur = false
 [[layer_rule]]
 match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
 blur = true
-blur_optimized = false
+blur_optimized = true
 
 # ==============================================================================
 # Keybinds
@@ -222,7 +222,7 @@ blur_optimized = false
 "Mod+Return" = { action = "window-toggle-floating", repeat = false }
 "Mod+T" = { action = "spawn kitty", repeat = false }
 "Mod+B" = { action = "spawn helium-browser", repeat = false }
-"Mod+E" = { action = "spawn nautilus", repeat = false }
+"Mod+O" = { action = "spawn luciole", repeat = false }
 
 # Noctalia shell
 "Mod+F" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
@@ -315,9 +315,9 @@ blur_optimized = false
 
 # Modes
 "Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
-"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
+#"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
 "Mod+M" = { action = "window-toggle-maximize", repeat = false }
-"Mod+O" = { action = "overview-toggle", repeat = false }
+"Mod+W" = { action = "overview-toggle", repeat = false }
 
 # Workspace switching
 "Alt+Semicolon" = "workspace-previous"

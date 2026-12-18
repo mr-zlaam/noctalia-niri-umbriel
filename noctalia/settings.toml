@@ -10,14 +10,14 @@ tint_intensity = 0.9999999776482582
 [bar.default]
 background_opacity = 0.0
 capsule = true
-capsule_opacity = 0.80
+capsule_opacity = 0.8
 capsule_radius = 8
 capsule_thickness = 0.8399999849498272
-center = [ "weather", "clock", "ram" ]
+center = [ "cpu", "clock", "ram" ]
 compositor_blur = false
-end = [ "active_window", "group:g6", "tray", "clipboard", "group:g3", "group:g4", "control-center" ]
+end = [ "active_window", "weather", "group:g6", "tray", "clipboard", "group:g3", "notifications" ]
 margin_ends = 20
-start = [ "launcher", "workspaces", "group:g1", "group:g2" ]
+start = [ "control-center", "launcher", "workspaces", "group:g1", "group:g2" ]
 
     [bar.default.dead_zone]
     click_through = true
@@ -30,7 +30,7 @@ start = [ "launcher", "workspaces", "group:g1", "group:g2" ]
     fill = "surface_container"
     id = "g1"
     members = [ "network_rx", "network_tx" ]
-    opacity = 0.80
+    opacity = 0.800000011920929
     padding = 6.0
 
     [[bar.default.capsule_group]]
@@ -40,8 +40,8 @@ start = [ "launcher", "workspaces", "group:g1", "group:g2" ]
     enabled = true
     fill = "surface_container"
     id = "g2"
-    members = [ "temp", "cpu" ]
-    opacity = 0.8
+    members = [ "temp" ]
+    opacity = 0.800000011920929
     padding = 6.0
 
     [[bar.default.capsule_group]]
@@ -51,19 +51,8 @@ start = [ "launcher", "workspaces", "group:g1", "group:g2" ]
     enabled = true
     fill = "surface_container"
     id = "g3"
-    members = [ "volume", "brightness" ]
-    opacity = 0.8
-    padding = 6.0
-
-    [[bar.default.capsule_group]]
-    accordion = false
-    accordion_direction = "end"
-    border_width = 1.0
-    enabled = true
-    fill = "surface_container"
-    id = "g4"
-    members = [ "battery", "notifications" ]
-    opacity = 0.8
+    members = [ "volume", "brightness", "battery" ]
+    opacity = 0.800000011920929
     padding = 6.0
 
     [[bar.default.capsule_group]]
@@ -74,7 +63,7 @@ start = [ "launcher", "workspaces", "group:g1", "group:g2" ]
     fill = "surface_container"
     id = "g6"
     members = [ "media", "osk" ]
-    opacity = 0.8
+    opacity = 0.800000011920929
     padding = 6.0
 
 [calendar]
@@ -147,7 +136,7 @@ widget_order = [ "desktop-widget-0000000000000001", "desktop-widget-000000000000
         background = false
 
 [dock]
-background_opacity = 0.80
+background_opacity = 0.8
 cross_axis_padding = 0
 enabled = true
 icon_size = 39
@@ -159,9 +148,9 @@ margin_ends = 180
 pinned = [
     "dev.noctalia.luciole",
     "kitty",
+    "io.missioncenter.MissionCenter",
     "cachyos-pi",
     "com.protonvpn.www",
-    "io.missioncenter.MissionCenter",
     "org.gnome.TextEditor",
     "io.github.kolunmi.Bazaar",
     "org.kde.kdeconnect.app",
@@ -384,13 +373,13 @@ directory = "/home/redhats/Pictures/walls"
     order = "alphabetical"
 
     [wallpaper.default]
-    path = "/home/redhats/Pictures/walls/wp15069309-4k-frieren-wallpapers.jpg"
+    path = "/home/redhats/Pictures/walls/wallhaven-l3kjql.jpg"
 
     [wallpaper.last]
-    path = "/home/redhats/Pictures/walls/wp15069309-4k-frieren-wallpapers.jpg"
+    path = "/home/redhats/Pictures/walls/wallhaven-l3kjql.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/redhats/Pictures/walls/wp15069309-4k-frieren-wallpapers.jpg"
+    path = "/home/redhats/Pictures/walls/wallhaven-l3kjql.jpg"
 
     [[wallpaper.favorite]]
     path = "/home/redhats/Pictures/walls/wp9052004-hd-4k-art-wallpapers.jpg"
@@ -414,6 +403,7 @@ anchor = true
 format = "{:%A %d %B %I:%M:%S %p}"
 
 [widget.launcher]
+enabled = false
 glyph = "brand-docker"
 
 [widget.media]
