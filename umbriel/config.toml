@@ -7,7 +7,7 @@
 [general]
 autostart = ["noctalia"]
 show_cheatsheet = false
-xwayland = false
+xwayland = true
 
 # ==============================================================================
 # Environment

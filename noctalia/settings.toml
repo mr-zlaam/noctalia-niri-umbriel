@@ -294,7 +294,6 @@ umbriel_audio_provider_enabled = true
 umbriel_overview_type_to_launch_enabled = true
 
     [shell.launcher]
-    app_grid = true
     search_position = "top"
     show_app_actions = true
     width = 720
