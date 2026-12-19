@@ -104,7 +104,7 @@ down = "overview"
 theme = "WhiteSur-cursors"
 size = 24
 hide_timeout_ms = 5000
-follows_focus = true
+follows_focus = false
 
 # ==============================================================================
 # Animations (matched to ~/.config/niri/cfg/animation.kdl with slowdown 1.3)

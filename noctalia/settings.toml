@@ -293,6 +293,7 @@ umbriel_audio_provider_enabled = true
 umbriel_overview_type_to_launch_enabled = true
 
     [shell.launcher]
+    app_grid = true
     search_position = "top"
     show_app_actions = true
     width = 720
@@ -371,13 +372,13 @@ directory = "/home/redhats/Pictures/walls"
     order = "alphabetical"
 
     [wallpaper.default]
-    path = "/home/redhats/Pictures/walls/wp15069309-4k-frieren-wallpapers.jpg"
+    path = "/home/redhats/Pictures/walls/wallhaven-l3kjql.jpg"
 
     [wallpaper.last]
-    path = "/home/redhats/Pictures/walls/wp15069309-4k-frieren-wallpapers.jpg"
+    path = "/home/redhats/Pictures/walls/wallhaven-l3kjql.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/redhats/Pictures/walls/wp15069309-4k-frieren-wallpapers.jpg"
+    path = "/home/redhats/Pictures/walls/wallhaven-l3kjql.jpg"
 
     [[wallpaper.favorite]]
     path = "/home/redhats/Pictures/walls/wp9052004-hd-4k-art-wallpapers.jpg"
