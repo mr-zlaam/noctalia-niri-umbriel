@@ -180,7 +180,6 @@ show_dots = true
 enabled = true
 
     [hot_corners.top_right]
-    action = "control_center"
     command = "kitty"
 
 [location]
@@ -372,13 +371,13 @@ directory = "/home/redhats/Pictures/walls"
     order = "alphabetical"
 
     [wallpaper.default]
-    path = "/home/redhats/Pictures/walls/wallhaven-l3kjql.jpg"
+    path = "/home/redhats/Pictures/walls/wp15069309-4k-frieren-wallpapers.jpg"
 
     [wallpaper.last]
-    path = "/home/redhats/Pictures/walls/wallhaven-l3kjql.jpg"
+    path = "/home/redhats/Pictures/walls/wp15069309-4k-frieren-wallpapers.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/redhats/Pictures/walls/wallhaven-l3kjql.jpg"
+    path = "/home/redhats/Pictures/walls/wp15069309-4k-frieren-wallpapers.jpg"
 
     [[wallpaper.favorite]]
     path = "/home/redhats/Pictures/walls/wp9052004-hd-4k-art-wallpapers.jpg"
