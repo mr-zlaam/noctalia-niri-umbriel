@@ -209,11 +209,6 @@ blur_optimized = true
 # Layout mode switcher: scrolling -> dwindle -> master -> stacking
 "Super+Y" = { action = "workspace-set-layout toggle scrolling dwindle stacking", repeat = false }
 
-# Focus between windows with Ctrl+H/J/K/L (tiling/all modes)
-"Ctrl+H" = "window-focus-left"
-"Ctrl+J" = "window-focus-down"
-"Ctrl+K" = "window-focus-up"
-"Ctrl+L" = "window-focus-right"
 
 # Hotkey overlay / cheatsheet
 "Mod+Shift+Escape" = { action = "cheatsheet-toggle", repeat = false }
