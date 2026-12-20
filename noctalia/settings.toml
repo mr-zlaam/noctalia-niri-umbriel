@@ -367,7 +367,8 @@ umbriel_overview_type_to_launch_enabled = true
     show_cursor = true
 
     [shell.window_switcher]
-    style = "compact"
+    mru = true
+    style = "carousel"
 
 [theme]
 builtin = "Ayu"
