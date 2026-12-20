@@ -15,7 +15,7 @@ capsule_radius = 8
 capsule_thickness = 0.8399999849498272
 center = [ "group:g5", "clock", "recorder", "notes" ]
 compositor_blur = false
-end = [ "active_window", "weather", "group:g6", "tray", "clipboard", "group:g3", "notifications", "session" ]
+end = [ "active_window", "weather", "group:g6", "tray", "clipboard", "network", "group:g3", "notifications", "session" ]
 margin_ends = 20
 start = [ "control-center", "launcher", "workspaces", "group:g1", "group:g2" ]
 
@@ -182,9 +182,9 @@ pinned = [
     "io.github.nozwock.Packet",
     "localsend",
     "codium",
-    "zen",
-    "noutube",
     "librewolf",
+    "noutube",
+    "zen",
     "zapfast",
     "chrome-agimnkijcaahngcdmfeangaknmldooml-Default",
     "helium",
