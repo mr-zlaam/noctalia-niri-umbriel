@@ -107,10 +107,10 @@ widget_order = [ "desktop-widget-0000000000000001", "desktop-widget-000000000000
     visible = true
 
     [desktop_widgets.widget.desktop-widget-0000000000000001]
-    box_height = 225.6953125
-    box_width = 319.91796875
-    cx = 207.958984375
-    cy = 156.84765625
+    box_height = 192.0
+    box_width = 288.0
+    cx = 176.0
+    cy = 140.0
     output = "eDP-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -276,8 +276,20 @@ follow_focused_output = true
 layer = "overlay"
 position = "bottom_right"
 
+[plugin_settings."noctalia/wallpaper_depth"]
+feather = 24
+threshold = 74
+
 [plugins]
-enabled = [ "thaer99ob/default-apps" ]
+enabled = [
+    "thaer99ob/default-apps",
+    "umedbazarov/webapp-maker",
+    "noctalia/umbriel-companion",
+    "noctalia/wallhaven",
+    "noctalia/screen_recorder",
+    "noctalia/notes",
+    "noctalia/wallpaper_depth"
+]
 
 [shell]
 avatar_path = "/home/redhats/Pictures/profiles/frieren.png"
@@ -307,6 +319,7 @@ umbriel_overview_type_to_launch_enabled = true
     launcher_position = "top_center"
     open_near_click_control_center = true
     open_near_click_launcher = true
+    open_near_click_wallpaper = true
     transparency_mode = "glass"
 
     [shell.screen_corners]
@@ -331,23 +344,7 @@ source = "wallpaper"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]
-    builtin_ids = [
-        "alacritty",
-        "btop",
-        "cava",
-        "emacs",
-        "foot",
-        "gtk3",
-        "gtk4",
-        "ghostty",
-        "helix",
-        "kcolorscheme",
-        "kitty",
-        "labwc",
-        "niri",
-        "qt",
-        "wezterm"
-    ]
+    builtin_ids = [ "alacritty", "btop", "cava", "foot", "gtk3", "gtk4", "helix", "kcolorscheme", "kitty", "labwc", "qt" ]
     community_ids = [
         "antigravity",
         "brave",

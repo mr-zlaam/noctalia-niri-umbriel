@@ -48,7 +48,6 @@ window-rule {
 }
 
 // Add this to your ~/.config/niri/config.kdl
-include "noctalia.kdl"
 
 
 
