@@ -362,7 +362,7 @@ umbriel_overview_type_to_launch_enabled = true
     confirm_region = true
     copy_on_close = true
     directory = "/home/redhats/Pictures/Screenshots"
-    region_modifier = "super"
+    region_modifier = "none"
     remember_last_region = true
     show_cursor = true
 
