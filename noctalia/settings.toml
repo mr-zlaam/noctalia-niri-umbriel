@@ -186,13 +186,14 @@ pinned = [
     "noutube",
     "zen",
     "zapfast",
-    "chrome-agimnkijcaahngcdmfeangaknmldooml-Default",
+    "Youtube",
+    "Anime",
+    "Mangafire",
     "helium",
-    "chrome-knipdngjoplghccobkcflbpobanndfbe-Default",
     "brave-eppojlglocelodeimnohnlnionkobfln-Default",
     "io.github.mr_zlaam.MarkupNotes",
-    "chrome-pfagjdpfegfdafmddflgggmakpkkljfp-Default",
-    "com.infinipaint.infinipaint"
+    "com.infinipaint.infinipaint",
+    "Play"
 ]
 radius = 45
 radius_bottom_left = 35
