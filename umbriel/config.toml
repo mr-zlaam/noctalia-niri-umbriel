@@ -87,7 +87,7 @@ follows_mouse_max_scroll = 33.0
 
 [input.keyboard]
 layout = "us,pk"
-options = "grp:win_space_toggle"
+options = "grp:win_space_toggle,lv3:ralt_alt"
 numlock_toggle = true
 
 [input.touchpad]
